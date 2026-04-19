@@ -126,7 +126,7 @@ export default function LeadsTableSection({
                 <StatusBadge status={lead.status} />
               </TableCell>
               <TableCell className="w-20">{lead.value || ""}</TableCell>
-              <TableCell>{lead.name || ""}</TableCell>
+              <TableCell>{lead.notes || ""}</TableCell>
               <TableCell className="text-right flex flex-row-reverse gap-1">
                 <DeleteLeadDialog lead={lead} onSumbit={fetch}>
                   <Button variant="destructive" size="icon-sm">

@@ -10,7 +10,7 @@ export interface Lead {
   updatedAt: string;
 }
 
-export interface Comment {
+export interface LeadComment {
   id: string;
   leadId: string;
   text: string;

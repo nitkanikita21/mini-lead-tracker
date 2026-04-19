@@ -14,6 +14,7 @@ import {
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { deleteLead } from "@/lib/api/leads.api";
+import { useRouter } from "next/navigation";
 
 export default function DeleteLeadDialog(
   props: React.PropsWithChildren<{
@@ -26,13 +27,14 @@ export default function DeleteLeadDialog(
 ) {
   const [open, setOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   const handleDelete = async () => {
     setIsDeleting(true);
     try {
       await deleteLead(props.lead.id);
       setOpen(false);
-      if (props.onSumbit) props.onSumbit();
+      router.push("/leads");
     } catch (err: any) {
       toast(`Error: ${err.message}`, { description: err });
     } finally {

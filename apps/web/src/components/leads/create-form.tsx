@@ -1,3 +1,5 @@
+"use client";
+
 import { LucidePlus } from "lucide-react";
 import { Button } from "../ui/button";
 import {
@@ -30,11 +32,13 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
-import { useState } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
 import { createLead } from "@/lib/api/leads.api";
 
-export default function CreateLeadDialog(props: { onSumbit: () => void }) {
+export default function CreateLeadDialog(
+  props: React.PropsWithChildren<{ onSumbit: () => void }>,
+) {
   const [open, setOpen] = useState(false);
 
   const schema = z.object({
@@ -71,11 +75,7 @@ export default function CreateLeadDialog(props: { onSumbit: () => void }) {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button variant="outline">
-            <LucidePlus /> New lead
-          </Button>
-        </DialogTrigger>
+        <DialogTrigger asChild>{props.children}</DialogTrigger>
         <form
           onSubmit={(e) => {
             e.preventDefault();

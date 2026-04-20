@@ -236,7 +236,7 @@ export default function CreateLeadDialog(
                   children={(field) => {
                     return (
                       <>
-                        <FieldLabel>Value</FieldLabel>
+                        <FieldLabel>Notes</FieldLabel>
                         <Textarea
                           id={field.name}
                           name={field.name}

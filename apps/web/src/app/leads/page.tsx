@@ -1,7 +1,11 @@
+import { Suspense } from "react";
 import LeadsTableSection from "@/components/leads/table";
 import { Spinner } from "@/components/ui/spinner";
-import { Loader } from "lucide-react";
 
 export default function Page() {
-  return <LeadsTableSection />;
+  return (
+    <Suspense fallback={<Spinner className="m-auto h-8 w-8" />}>
+      <LeadsTableSection />
+    </Suspense>
+  );
 }
